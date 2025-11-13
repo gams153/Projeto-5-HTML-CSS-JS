@@ -1,0 +1,194 @@
+* { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f5f0ea;
+  color: #3a2d25;
+}
+
+header {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  background: #fffaf3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  z-index: 1000;
+}
+.logo {
+  font-family: 'Georgia', serif;
+  font-size: 1.5em;
+  color: #6a3d1a;
+  font-weight: bold;
+}
+.menu {
+  display: flex;
+  gap: 25px;
+}
+.menu a {
+  text-decoration: none;
+  color: #3a2d25;
+  font-weight: 500;
+}
+.menu a:hover {
+  color: #b07a3f;
+}
+.hamburger {
+  display: none;
+  font-size: 1.8em;
+  cursor: pointer;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 120px 60px 60px;
+  min-height: 100vh;
+}
+.hero-text {
+  width: 50%;
+  animation: fadeIn 1.2s ease-in-out;
+}
+.hero-text h1 {
+  font-size: 3em;
+  margin-bottom: 20px;
+}
+.hero-text p {
+  font-size: 1.2em;
+  margin-bottom: 25px;
+}
+.btn {
+  background: #b07a3f;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.btn:hover {
+  background: #8a5e2e;
+}
+.hero-img img {
+  width: 450px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  animation: slideIn 1.3s ease-in-out;
+}
+
+.cafes {
+  padding: 80px 20px;
+  text-align: center;
+}
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 30px;
+}
+.card {
+  background: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  width: 280px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+  transform: translateY(-5px) rotate(-1deg);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+.card h3 {
+  margin: 10px 0;
+  color: #5a3a1e;
+}
+.card p {
+  font-size: 0.95em;
+  padding: 0 10px 15px;
+}
+
+.historia {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px 60px;
+  background: #ede2d6;
+  gap: 40px;
+}
+.hist-text {
+  width: 50%;
+}
+.hist-text h2 {
+  font-size: 2.2em;
+  margin-bottom: 15px;
+}
+.btn-outline {
+  background: transparent;
+  border: 2px solid #b07a3f;
+  color: #b07a3f;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn-outline:hover {
+  background: #b07a3f;
+  color: white;
+}
+.hist-img img {
+  width: 450px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+footer {
+  background: #5a3a1e;
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+}
+footer a {
+  color: #f5d7b5;
+  text-decoration: none;
+}
+.copy {
+  margin-top: 15px;
+  color: #e6c8a8;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+  .hero-text, .hero-img { width: 100%; }
+  .historia {
+    flex-direction: column;
+    text-align: center;
+  }
+  .hist-text, .hist-img { width: 100%; }
+}
+@media (max-width: 768px) {
+  .menu { display: none; flex-direction: column; background: #fffaf3; position: absolute; top: 70px; right: 0; width: 200px; box-shadow: 0 5px 10px rgba(0,0,0,0.1); }
+  .menu.active { display: flex; }
+  .hamburger { display: block; }
+}
